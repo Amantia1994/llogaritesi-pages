@@ -38,7 +38,8 @@ tr.sum td{font-weight:600}
 </head>
 <body>
 <main>
-<h1>Llogaritësi i pagës <button type="button" id="ins" hidden>Instalo në kompjuter</button></h1>
+<h1>Llogaritësi i pagës <button type="button" id="ins" hidden>Instalo aplikacionin</button></h1>
+<p class="note" id="ios" hidden style="grid-column:1/-1">Për ta instaluar në iPhone: hapeni në Safari, shtypni Share dhe zgjidhni "Add to Home Screen".</p>
 <section class="card">
   <div class="seg" id="cat" role="group" aria-label="Kategoria">
     <button type="button" data-v="civ" aria-pressed="false">Nëpunës civil / funksionar</button>
@@ -142,6 +143,7 @@ render();
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");</script>
 <script>
 var ev;
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)document.getElementById("ios").hidden=false;
 addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;document.getElementById("ins").hidden=false});
 document.getElementById("ins").addEventListener("click",function(){if(ev){ev.prompt();ev=null;this.hidden=true}});
 </script>
